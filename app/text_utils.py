@@ -9,7 +9,13 @@ def normalize_priority(priority: str) -> str:
     value = priority.strip().lower()
     return value if value in allowed else "medium"
 
+def clean_title(title: str) -> str:
+    """Strip whitespace from a title. If empty, raises ValueError."""
+    result = title.strip()
 
+    if not result:
+        raise ValueError("title must not be empty or only whitespace")
+    return result
 
 if __name__ == "__main__":
     print(slugify_title("  Ship the Release  "))
